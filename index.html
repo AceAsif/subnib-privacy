@@ -5,27 +5,71 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Subnib privacy policy</title>
 <meta name="description" content="How the Subnib app handles your information.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="icon-512.png">
+<script>
+  // Apply a saved theme before paint so there is no flash.
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
 <style>
-  body { margin: 0; background: #fff; color: #1f2328; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 42rem; margin: 0 auto; padding: 2rem 1rem 4rem; }
-  h1 { font-size: 1.8rem; line-height: 1.25; margin: 0 0 .25rem; }
-  h2 { font-size: 1.2rem; margin: 2rem 0 .5rem; }
-  .updated { color: #59636e; margin: 0 0 1.5rem; }
-  ul { padding-left: 1.25rem; }
-  li { margin: .25rem 0; }
-  a { color: #0b6b55; overflow-wrap: anywhere; }
+  /* Colours copied from the app: lib/theme/subnib_theme.dart (midnight = dark, freshMint = light). */
+  :root {
+    --bg: #0B1020; --card: #1A2140; --divider: #262F55; --text: #EAF0FF; --text2: #A3ABCF;
+    --accent: #3DE0B0; --tint: #12342F; --on-accent: #062B22;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #EFFAF5; --card: #FFFFFF; --divider: #E3F3EC; --text: #0B2A24; --text2: #3D5C55;
+      --accent: #0B7F63; --tint: #D7F3E8; --on-accent: #FFFFFF;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #EFFAF5; --card: #FFFFFF; --divider: #E3F3EC; --text: #0B2A24; --text2: #3D5C55;
+    --accent: #0B7F63; --tint: #D7F3E8; --on-accent: #FFFFFF;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 42rem; margin: 0 auto; padding: 1.5rem 1rem 2rem; }
+  .card { background: var(--card); border: 1px solid var(--divider); border-radius: 20px; padding: 1.25rem 1.25rem; margin: 0 0 1rem; }
+  .card > :first-child { margin-top: 0; }
+  .card > :last-child { margin-bottom: 0; }
+  header.card { text-align: center; padding: 2rem 1.25rem 1.5rem; position: relative; }
+  header img { width: 96px; height: 96px; border-radius: 24px; display: block; margin: 0 auto 1rem; }
+  h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 .25rem; }
+  .by { color: var(--accent); font-weight: 600; margin: 0 0 .75rem; }
+  .updated { color: var(--text2); margin: 0 0 1rem; font-size: .95rem; }
+  .summary { background: var(--tint); border-radius: 14px; padding: .9rem 1rem; text-align: left; margin: 0; }
+  h2 { font-size: 1.15rem; line-height: 1.3; margin: 0 0 .5rem; color: var(--accent); }
+  p { margin: 0 0 .75rem; }
+  ul { padding-left: 1.25rem; margin: 0 0 .75rem; }
+  li { margin: .3rem 0; }
+  li::marker { color: var(--accent); }
+  a { color: var(--accent); overflow-wrap: anywhere; }
+  .toggle { position: absolute; top: .75rem; right: .75rem; width: 2.75rem; height: 2.75rem; border-radius: 50%;
+    border: 1px solid var(--divider); background: var(--bg); color: var(--text); font-size: 1.2rem; cursor: pointer; }
+  .toggle:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  footer { text-align: center; color: var(--text2); font-size: .95rem; padding: 0 1rem 2.5rem; }
+  footer p { margin: .25rem 0; }
 </style>
 </head>
 <body>
 <main>
+<header class="card">
+<button class="toggle" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme">◐</button>
+<img src="icon-512.png" alt="Subnib app icon" width="96" height="96">
 <h1>Subnib privacy policy</h1>
+<p class="by">Made by LoopXP</p>
 <p class="updated">Last updated: 17 December 2026</p>
 
-<p>Subnib has no account and no servers of ours. Your list stays on your phone and, if you turn it on, in your own Android backup. We don't collect, sell or share your personal information.</p>
+<p class="summary">Subnib has no account and no servers of ours. Your list stays on your phone and, if you turn it on, in your own Android backup. We don't collect, sell or share your personal information.</p>
+</header>
 
+<section class="card">
 <h2>Who we are</h2>
 <p>Subnib is a bill and subscription tracker for Android, made by LoopXP ("we", "us", "our"), based in Australia. This policy explains what happens to your information when you use the Subnib app.</p>
+</section>
 
+<section class="card">
 <h2>Information Subnib keeps on your phone</h2>
 <p>Subnib only keeps what you type into it, and it keeps it on your phone. We never receive it and cannot see it.</p>
 <ul>
@@ -33,20 +77,28 @@
   <li>Your settings: such as your theme choice.</li>
 </ul>
 <p>Subnib does not ask for an account, your name, your email address or your phone number. It does not use your location, contacts, photos, camera or microphone. It does not use an advertising ID. Subnib does not connect to your bank and does not ask for bank logins.</p>
+</section>
 
+<section class="card">
 <h2>How Subnib uses this information</h2>
 <p>Subnib uses your information only on your phone, to run the app for you: it adds up what you pay each month and year, shows what is coming up next, and estimates what you could save. We do not use your information for advertising or profiling. This version of Subnib has no ads.</p>
+</section>
 
+<section class="card">
 <h2>Where your data is stored</h2>
 <p>Your data is saved in Subnib's private storage on your phone, which other apps cannot read. We have no servers that hold your data.</p>
 <p><strong>Android backup:</strong> if you have turned on Google backup on your phone, Android may copy Subnib's data to the backup in your own Google account, so your list can come back when you reinstall Subnib or move to a new phone. Google runs this backup under your Google account, and we cannot see it. You can turn backup off in your phone's settings.</p>
 <p><strong>Keeping it safe:</strong> because your data lives on your phone, a screen lock is the best way to protect it.</p>
+</section>
 
+<section class="card">
 <h2>Third parties</h2>
 <p>Subnib contains no analytics, advertising or tracking tools. We do not sell, rent or share your information with anyone.</p>
 <p><strong>Google Play:</strong> you get Subnib through Google Play. Google may give us install numbers and crash reports that Google collects when you choose to share usage and diagnostics data with Google. These never include your subscription list. Google handles this under <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</p>
 <p><strong>Emails to us:</strong> if you email us, we use your email address and message only to reply to you.</p>
+</section>
 
+<section class="card">
 <h2>Deleting your data</h2>
 <ul>
   <li>One item: delete any subscription or bill inside Subnib.</li>
@@ -54,16 +106,35 @@
   <li>Your Android backup copy: delete it from the backups in your Google account settings.</li>
   <li>Emails you sent us: email us and we will delete them within 30 days.</li>
 </ul>
+</section>
 
+<section class="card">
 <h2>Children</h2>
 <p>Subnib is a money tool for adults and is not directed at children. We do not knowingly collect personal information from children.</p>
+</section>
 
+<section class="card">
 <h2>Changes to this policy</h2>
 <p>We will update this policy when Subnib changes how it handles information, for example if we add accounts, cloud sync or ads. The new version will be posted on this page with a new "Last updated" date.</p>
+</section>
 
+<section class="card">
 <h2>Contact us</h2>
 <p>For questions about this policy, or to ask us to delete your information, email <a href="mailto:loopxp80@gmail.com">loopxp80@gmail.com</a>.</p>
 <p>LoopXP, Australia.</p>
+</section>
 </main>
+<footer>
+<p>Subnib &middot; Made by LoopXP</p>
+<p>Contact: <a href="mailto:loopxp80@gmail.com">loopxp80@gmail.com</a></p>
+</footer>
+<script>
+  document.querySelector('.toggle').addEventListener('click', function () {
+    var root = document.documentElement;
+    var dark = root.dataset.theme ? root.dataset.theme === 'dark' : !matchMedia('(prefers-color-scheme: light)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+  });
+</script>
 </body>
 </html>
